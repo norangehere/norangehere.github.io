@@ -14,7 +14,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E6%AF%8F%E4%B8%AA%E6%97%B6%E6%9C%9F%E9%83%BD%E4%BC%9A%E6%B0%B8%E5%AD%98%EF%BC%8C%E6%AF%8F%E4%B8%AA%E7%9E%AC%E9%97%B4%E5%8D%B3%E6%B0%B8%E6%81%92%E3%80%82&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E6%AF%8F%E4%B8%AA%E6%97%B6%E6%9C%9F%E9%83%BD%E4%BC%9A%E6%B0%B8%E5%AD%98%EF%BC%8C%E6%AF%8F%E4%B8%AA%E7%9E%AC%E9%97%B4%E5%8D%B3%E6%B0%B8%E6%81%92%E3%80%82&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         /*
@@ -181,23 +181,33 @@
         /* ---------- Motto ---------- */
         .motto {
             margin-top: clamp(40px, 6vw, 72px);
-            padding: clamp(28px, 4.5vw, 56px) 0;
+            padding: clamp(26px, 3.6vw, 44px) 0;
             border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
         }
         .motto p {
-            font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-            font-weight: 500;
-            font-size: clamp(28px, 4.6vw, 64px);
+            display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px);
+            font-family: "Long Cang", "Kaiti SC", "STKaiti", "KaiTi", serif;
+            font-weight: 400;
+            font-size: clamp(26px, 3.4vw, 48px);
             line-height: 1.3;
             letter-spacing: .1em;
+            white-space: nowrap;
         }
+        .motto p::before, .motto p::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+        .motto .l1::before, .motto .l2::after { display: none; }
         .motto .l1 { color: var(--ink); }
-        .motto .l2 { color: var(--main); text-align: right; margin-top: .35em; margin-right: -.1em; }
+        .motto .l2 { color: var(--main); margin-top: .45em; }
+        .motto .l2 .t { margin-right: -.1em; }
+        .motto .ch { display: inline-block; }
         .motto .hl { position: relative; z-index: 0; }
         .motto .hl::after {
             content: ""; position: absolute; z-index: -1;
-            left: -.06em; right: .04em; bottom: .08em; height: .42em;
+            left: -.04em; right: .08em; bottom: .14em; height: .36em;
             background: var(--accent);
+        }
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; overflow: hidden;
+            clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
         }
 
         /* ---------- Sections ---------- */
@@ -361,7 +371,7 @@
                 <div class="hero-grid">
                     <div>
                         <p class="eyebrow">Ph.D. Student · College of AI, Tsinghua University</p>
-                        <h1 class="name" aria-label="Xiaoran Pan" data-kinetic>
+                        <h1 class="name" aria-label="Xiaoran Pan" data-kinetic data-base="360" data-max="880" data-radius="280" data-axes='"opsz" 144, '>
                             <span class="line" aria-hidden="true">Xiaoran</span>
                             <span class="line" aria-hidden="true">Pan<span class="dot">.</span></span>
                         </h1>
@@ -397,9 +407,10 @@
                 </div>
 
 <figure class="motto" lang="zh-CN">
-                    <blockquote>
-                        <p class="l1">每个时期都会永存，</p>
-                        <p class="l2">每个瞬间即<span class="hl">永恒</span>。</p>
+                    <blockquote data-kinetic data-mode="stroke" data-max="0.05" data-radius="220">
+                        <span class="sr-only">每个时期都会永存，每个瞬间即永恒。</span>
+                        <p class="l1" aria-hidden="true"><span class="t">每个时期都会永存，</span></p>
+                        <p class="l2" aria-hidden="true"><span class="t">每个瞬间即<span class="hl">永恒</span>。</span></p>
                     </blockquote>
                 </figure>
             </div>
@@ -602,42 +613,65 @@
             document.querySelectorAll('section[id]').forEach(s => { if (byId.has(s.id) || s.id === 'top') io.observe(s); });
         }
 
-        /* Signature motion: each letter of the name gets heavier as the cursor approaches. */
-        const name = document.querySelector('[data-kinetic]');
+        /* Signature motion: letters get heavier as the cursor approaches (name and motto share it). */
         const fine = matchMedia('(hover: hover) and (pointer: fine)');
         const calm = matchMedia('(prefers-reduced-motion: reduce)');
-        if (!name || !fine.matches || calm.matches) return;
+        if (!fine.matches || calm.matches) return;
 
-        const BASE = 360, MAX = 880, RADIUS = 280;
-        const letters = [];
-        name.querySelectorAll('.line').forEach(line => {
-            const dot = line.querySelector('.dot');
-            const text = [...line.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
-            line.textContent = '';
-            [...text].forEach(c => {
-                const s = document.createElement('span');
-                s.className = 'ch';
-                s.textContent = c;
-                line.appendChild(s);
-                letters.push({ el: s, w: BASE });
+        const split = (root, list, base) => {
+            [...root.childNodes].forEach(n => {
+                if (n.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    [...n.textContent].forEach(c => {
+                        if (!c.trim()) return;
+                        const el = document.createElement('span');
+                        el.className = 'ch';
+                        el.textContent = c;
+                        frag.appendChild(el);
+                        list.push({ el, w: base });
+                    });
+                    n.replaceWith(frag);
+                } else if (n.nodeType === 1 && !n.classList.contains('dot') && !n.classList.contains('sr-only')) {
+                    split(n, list, base);
+                }
             });
-            if (dot) line.appendChild(dot);
+        };
+        const groups = [...document.querySelectorAll('[data-kinetic]')].map(root => {
+            /* mode "wght": variable-font weight from base to max; mode "stroke": single-weight
+               fonts get a text-stroke from 0 to max em, which reads as the same thickening. */
+            const d = root.dataset;
+            const g = {
+                stroke: d.mode === 'stroke', base: +(d.base || 0), max: +d.max,
+                radius: +d.radius, axes: d.axes || '', letters: []
+            };
+            split(root, g.letters, 0);
+            return g;
         });
 
         let px = null, py = null, raf = 0;
         const tick = () => {
             let moving = false;
-            for (const l of letters) {
-                let target = BASE;
-                if (px !== null) {
-                    const r = l.el.getBoundingClientRect();
-                    const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-                    target = BASE + (MAX - BASE) * Math.max(0, 1 - d / RADIUS) ** 1.5;
+            for (const g of groups) {
+                for (const l of g.letters) {
+                    let target = 0;
+                    if (px !== null) {
+                        const r = l.el.getBoundingClientRect();
+                        const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
+                        target = Math.max(0, 1 - d / g.radius) ** 1.5;
+                    }
+                    const next = l.w + (target - l.w) * 0.16;
+                    const settled = Math.abs(next - target) <= 0.001;
+                    if (!settled) moving = true;
+                    const v = settled ? target : next;
+                    if (v !== l.w) {
+                        l.w = v;
+                        if (g.stroke) {
+                            l.el.style.webkitTextStroke = `${(v * g.max).toFixed(4)}em currentColor`;
+                        } else {
+                            l.el.style.fontVariationSettings = `${g.axes}"wght" ${(g.base + (g.max - g.base) * v).toFixed(1)}`;
+                        }
+                    }
                 }
-                const next = l.w + (target - l.w) * 0.16;
-                if (Math.abs(next - target) > 0.5) moving = true;
-                l.w = Math.abs(next - target) > 0.5 ? next : target;
-                l.el.style.fontVariationSettings = `"opsz" 144, "wght" ${l.w.toFixed(1)}`;
             }
             raf = moving ? requestAnimationFrame(tick) : 0;
         };
