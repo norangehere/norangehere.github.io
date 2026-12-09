@@ -4,38 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xiaoran Pan</title>
-    <meta name="description" content="Xiaoran Pan — Turing Class, Zhejiang University; incoming Ph.D. student at Tsinghua University. Research on multimodal LLMs, embodied AI and AI for Science.">
-    <meta name="theme-color" content="#FFF7EC">
+    <meta name="description" content="Xiaoran Pan — Ph.D. student at the College of AI, Tsinghua University; B.Eng. from the Turing Class, Zhejiang University. Research on multimodal LLMs, embodied AI and AI for Science.">
+    <meta name="theme-color" content="#F3F4F3">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Xiaoran Pan">
-    <meta property="og:description" content="MLLMs · Embodied AI · AI for Science. Zhejiang University → Tsinghua University.">
+    <meta property="og:description" content="MLLMs · Embodied AI · AI for Science. Ph.D. student, College of AI, Tsinghua University.">
     <meta property="og:url" content="https://norangehere.github.io/">
     <meta property="og:image" content="https://norangehere.github.io/photo.jpg">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E6%AF%8F%E4%B8%AA%E6%97%B6%E6%9C%9F%E9%83%BD%E4%BC%9A%E6%B0%B8%E5%AD%98%EF%BC%8C%E6%AF%8F%E4%B8%AA%E7%9E%AC%E9%97%B4%E5%8D%B3%E6%B0%B8%E6%81%92%E3%80%82&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         /*
          * Design notes
-         * Palette, three roles only (≈ 63 / 28 / 9):
-         *   base   paper  #FFF7EC  — page background, never pure white
-         *   main   cobalt #1059B5  — links, labels, primary button, photo block
-         *   accent tomato #ED4431  — used sparingly: name dot, own-name underline, status marks, contact CTA
-         *   ink #16181D / muted #6E675C are neutrals for text.
+         * Palette, three roles only (≈ 60 / 30 / 10):
+         *   base   cool paper  #F3F4F3  — page background
+         *   main   ultramarine #1A3B97  — links, labels, buttons, contact band
+         *   accent marigold    #FFD302  — fills only (contrast 1.3 on base): portrait block, own-name highlight,
+         *                                 status marks, CTA on the ultramarine band
+         *   ink #14161A / muted #5F6570 are neutrals for text.
          * Flat fills only: no gradients, no shadows, no glass.
          * One display face (Fraunces, editorial serif) set large; Inter for reading; JetBrains Mono for labels.
          * One signature motion: the name's weight follows the cursor (fine pointers only, off for reduced motion).
          */
         :root {
-            --paper: #FFF7EC;
-            --cobalt: #1059B5;
-            --tomato: #ED4431;
-            --ink: #16181D;
-            --ink-2: #3A3833;
-            --muted: #6E675C;
-            --rule: rgba(22, 24, 29, .14);
-            --tint: rgba(16, 89, 181, .07);
+            --base: #F3F4F3;
+            --main: #1A3B97;
+            --accent: #FFD302;
+            --ink: #14161A;
+            --ink-2: #363A42;
+            --muted: #5F6570;
+            --rule: rgba(20, 22, 26, .14);
 
             --serif: "Fraunces", "Noto Serif SC", "Songti SC", Georgia, serif;
             --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -55,7 +56,7 @@
         }
 
         body {
-            background: var(--paper);
+            background: var(--base);
             color: var(--ink);
             font-family: var(--sans);
             font-size: 16px;
@@ -66,8 +67,9 @@
 
         img { display: block; max-width: 100%; }
         a { color: inherit; }
-        ::selection { background: var(--cobalt); color: var(--paper); }
-        :focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
+        ::selection { background: var(--main); color: var(--base); }
+        :focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
+        .band :focus-visible { outline-color: var(--accent); }
 
         .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -77,12 +79,12 @@
             font-weight: 500;
             letter-spacing: .12em;
             text-transform: uppercase;
-            color: var(--cobalt);
+            color: var(--main);
         }
 
         .skip {
             position: absolute; left: -9999px; top: 0;
-            background: var(--ink); color: var(--paper);
+            background: var(--ink); color: var(--base);
             padding: 8px 14px; font-family: var(--mono); font-size: 12px; z-index: 20;
         }
         .skip:focus { left: 12px; top: 12px; }
@@ -90,7 +92,7 @@
         /* ---------- Top bar ---------- */
         .topbar {
             position: sticky; top: 0; z-index: 10;
-            background: var(--paper);
+            background: var(--base);
             border-bottom: 1px solid var(--rule);
         }
         .topbar .wrap {
@@ -103,7 +105,7 @@
             letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
             white-space: nowrap;
         }
-        .brand i { width: 9px; height: 9px; background: var(--tomato); display: inline-block; }
+        .brand i { width: 10px; height: 10px; background: var(--accent); border: 1px solid var(--ink); display: inline-block; }
 
         .nav ol { list-style: none; display: flex; gap: 22px; counter-reset: nav; }
         .nav li { counter-increment: nav; }
@@ -114,9 +116,9 @@
             border-bottom: 2px solid transparent;
             white-space: nowrap;
         }
-        .nav a::before { content: counter(nav, decimal-leading-zero) " "; color: var(--cobalt); opacity: .7; }
+        .nav a::before { content: counter(nav, decimal-leading-zero) " "; color: var(--main); opacity: .7; }
         .nav a:hover { color: var(--ink); }
-        .nav a.active { color: var(--ink); border-bottom-color: var(--cobalt); }
+        .nav a.active { color: var(--ink); border-bottom-color: var(--main); }
 
         /* ---------- Hero ---------- */
         .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
@@ -139,7 +141,7 @@
         }
         .name .line { display: block; white-space: nowrap; }
         .name .ch { display: inline-block; }
-        .name .dot { color: var(--tomato); }
+        .name .dot { color: var(--main); }
 
         .bio { max-width: 58ch; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: var(--ink-2); }
         .bio strong { color: var(--ink); font-weight: 600; }
@@ -159,15 +161,16 @@
             transition: background-color .15s, color .15s, border-color .15s;
         }
         .btn svg { width: 15px; height: 15px; flex: none; }
-        .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--paper); }
+        .btn.primary { background: var(--main); border-color: var(--main); color: var(--base); }
         .btn.primary:hover { background: var(--ink); border-color: var(--ink); }
-        .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+        .btn.ghost:hover { background: var(--ink); color: var(--base); }
 
         .portrait { position: relative; margin: 0 14px 14px 0; }
         .portrait::before {
             content: ""; position: absolute; inset: 0;
             transform: translate(14px, 14px);
-            background: var(--cobalt);
+            background: var(--accent);
+            border: 1px solid var(--ink);
         }
         .portrait img {
             position: relative; width: 100%; height: auto; aspect-ratio: 953 / 1400;
@@ -175,20 +178,27 @@
             border: 1px solid var(--ink);
         }
 
-        /* ---------- Fact strip ---------- */
-        .facts {
-            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+        /* ---------- Motto ---------- */
+        .motto {
             margin-top: clamp(40px, 6vw, 72px);
+            padding: clamp(28px, 4.5vw, 56px) 0;
+            border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
         }
-        .fact { padding: 18px 20px 20px; border-left: 1px solid var(--rule); }
-        .fact:first-child { border-left: 0; padding-left: 0; }
-        .fact dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-        .fact dd {
-            font-family: var(--serif); font-variation-settings: "opsz" 72;
-            font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; margin-top: 6px;
+        .motto p {
+            font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+            font-weight: 500;
+            font-size: clamp(28px, 4.6vw, 64px);
+            line-height: 1.3;
+            letter-spacing: .1em;
         }
-        .fact dd small { font-family: var(--sans); font-size: 13px; color: var(--muted); display: block; margin-top: 4px; line-height: 1.4; }
+        .motto .l1 { color: var(--ink); }
+        .motto .l2 { color: var(--main); text-align: right; margin-top: .35em; margin-right: -.1em; }
+        .motto .hl { position: relative; z-index: 0; }
+        .motto .hl::after {
+            content: ""; position: absolute; z-index: -1;
+            left: -.06em; right: .04em; bottom: .08em; height: .42em;
+            background: var(--accent);
+        }
 
         /* ---------- Sections ---------- */
         .sec {
@@ -214,15 +224,15 @@
             font-size: clamp(20px, 1.9vw, 23px); line-height: 1.28; letter-spacing: -.005em;
         }
         .title a { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; }
-        .title a:hover { color: var(--cobalt); background-size: 100% 1px; }
+        .title a:hover { color: var(--main); background-size: 100% 1px; }
 
         .chip {
             display: inline-block;
             font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-            color: var(--cobalt); border: 1px solid var(--cobalt); border-radius: 3px; padding: 2px 8px;
+            color: var(--main); border: 1px solid var(--main); border-radius: 3px; padding: 2px 8px;
         }
         .mark { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-        .mark::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--tomato); margin-right: 8px; vertical-align: 1px; }
+        .mark::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent); border: 1px solid var(--ink); margin-right: 8px; vertical-align: 0; }
 
         .desc { font-size: 15px; color: var(--ink-2); margin-top: 10px; }
         .muted { color: var(--muted); }
@@ -241,43 +251,28 @@
             background: #fff; border: 1px solid var(--rule); padding: 8px;
             transition: border-color .15s;
         }
-        .pub .thumb:hover { border-color: var(--cobalt); }
+        .pub .thumb:hover { border-color: var(--main); }
         .pub .thumb img { width: 100%; height: auto; }
         .pub .venue { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
         .pub .venue span:last-child { font-family: var(--mono); font-size: 12px; color: var(--muted); }
         .authors { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
-        .authors .me {
-            color: var(--ink); font-weight: 600;
-            text-decoration: underline; text-decoration-color: var(--tomato);
-            text-decoration-thickness: 2px; text-underline-offset: 3px;
-        }
+        .authors .me { color: var(--ink); font-weight: 600; background: var(--accent); padding: 0 3px; }
         .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
         .links a {
             font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-            color: var(--cobalt); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px;
+            color: var(--main); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px;
         }
         .links a:hover { color: var(--ink); }
 
         /* Projects */
         .proj { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; }
-        .proj .idx { font-family: var(--mono); font-size: 12px; color: var(--cobalt); padding-top: 6px; }
+        .proj .idx { font-family: var(--mono); font-size: 12px; color: var(--main); padding-top: 6px; }
         .proj .mark { display: block; margin-top: 8px; }
         .bullets { list-style: none; margin-top: 12px; }
         .bullets li { position: relative; padding-left: 22px; font-size: 15px; color: var(--ink-2); }
         .bullets li + li { margin-top: 4px; }
         .bullets li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
         .tags { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; letter-spacing: .02em; }
-
-        /* Honors (data sheet) */
-        .sheet { width: 100%; border-collapse: collapse; }
-        .sheet td { padding: 18px 0; border-top: 1px solid var(--rule); vertical-align: top; }
-        .sheet tr:first-child td { border-top: 0; padding-top: 0; }
-        .sheet .yr { width: 112px; font-family: var(--mono); font-size: 13px; color: var(--cobalt); padding-top: 22px; }
-        .sheet tr:first-child .yr { padding-top: 4px; }
-        .sheet .what .title { font-size: 19px; }
-        .sheet .what p { font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 62ch; }
-        .sheet .lvl { width: 200px; text-align: right; padding-top: 22px; padding-left: 16px; }
-        .sheet tr:first-child .lvl { padding-top: 4px; }
 
         /* Experience */
         .group + .group { margin-top: 44px; }
@@ -287,23 +282,23 @@
         .exp .org { font-size: 15px; color: var(--ink-2); margin-top: 2px; }
 
         /* ---------- Contact band ---------- */
-        .band { background: var(--ink); color: var(--paper); margin-top: clamp(24px, 4vw, 48px); scroll-margin-top: var(--bar); }
+        .band { background: var(--main); color: var(--base); margin-top: clamp(24px, 4vw, 48px); scroll-margin-top: var(--bar); }
         .band .wrap { padding-top: clamp(56px, 8vw, 104px); padding-bottom: 32px; }
-        .band .eyebrow { color: var(--tomato); }
+        .band .eyebrow { color: var(--accent); }
         .band h2 {
             font-family: var(--serif); font-weight: 420; font-variation-settings: "opsz" 96, "wght" 420;
             font-size: clamp(44px, 7vw, 96px); line-height: .95; letter-spacing: -.02em; margin: 18px 0 28px;
         }
-        .band .addr { font-family: var(--mono); font-size: 14px; color: rgba(255, 247, 236, .72); margin-bottom: 26px; }
-        .band .btn { border-color: var(--paper); color: var(--paper); }
-        .band .btn.cta { background: var(--tomato); border-color: var(--tomato); color: var(--ink); }
-        .band .btn.cta:hover { background: var(--paper); border-color: var(--paper); }
-        .band .btn.ghost:hover { background: var(--paper); color: var(--ink); }
+        .band .addr { font-family: var(--mono); font-size: 14px; color: rgba(243, 244, 243, .72); margin-bottom: 26px; }
+        .band .btn { border-color: var(--base); color: var(--base); }
+        .band .btn.cta { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+        .band .btn.cta:hover { background: var(--base); border-color: var(--base); }
+        .band .btn.ghost:hover { background: var(--base); color: var(--main); }
         .foot {
             display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
             margin-top: clamp(56px, 8vw, 96px); padding-top: 20px;
-            border-top: 1px solid rgba(255, 247, 236, .18);
-            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(255, 247, 236, .6);
+            border-top: 1px solid rgba(243, 244, 243, .18);
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(243, 244, 243, .6);
         }
 
         /* ---------- Responsive ---------- */
@@ -321,18 +316,8 @@
             .hero-grid { grid-template-columns: 1fr; }
             .name { font-size: clamp(64px, 19vw, 150px); }
             .portrait { max-width: 240px; order: -1; }
-            .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .fact:nth-child(3) { border-left: 0; padding-left: 0; }
-            .fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
             .pub { grid-template-columns: 1fr; gap: 16px; }
             .pub .thumb { max-width: 420px; }
-            .sheet tr { display: grid; grid-template-columns: 1fr auto; }
-            .sheet td { border-top: 0; }
-            .sheet tr + tr { border-top: 1px solid var(--rule); }
-            .sheet .yr { width: auto; padding: 18px 0 0; grid-row: 1; grid-column: 1; }
-            .sheet .lvl { width: auto; padding: 16px 0 0 12px; grid-row: 1; grid-column: 2; }
-            .sheet .what { grid-row: 2; grid-column: 1 / -1; padding-top: 6px; }
-            .sheet tr:first-child .yr, .sheet tr:first-child .lvl { padding-top: 0; }
             .exp { grid-template-columns: 1fr; }
         }
         @media (max-width: 520px) {
@@ -362,7 +347,6 @@
                     <li><a href="#education">Education</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#honors">Honors</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ol>
@@ -376,15 +360,16 @@
             <div class="wrap">
                 <div class="hero-grid">
                     <div>
-                        <p class="eyebrow">AI Researcher · Zhejiang University → Tsinghua University</p>
+                        <p class="eyebrow">Ph.D. Student · College of AI, Tsinghua University</p>
                         <h1 class="name" aria-label="Xiaoran Pan" data-kinetic>
                             <span class="line" aria-hidden="true">Xiaoran</span>
                             <span class="line" aria-hidden="true">Pan<span class="dot">.</span></span>
                         </h1>
                         <p class="bio">
-                            I study Artificial Intelligence in the <strong>Turing Class</strong> of Chu Kochen Honors College,
-                            <strong>Zhejiang University</strong>, and will join <strong>Tsinghua University</strong> as a Ph.D. student.
-                            I am passionate about multimodal large language models and embodied AI, and currently work on AI for Science.
+                            I am a first-year Ph.D. student at the <strong>College of AI, Tsinghua University</strong>.
+                            I received my B.Eng. in Artificial Intelligence from the <strong>Turing Class</strong> of
+                            Chu Kochen Honors College, <strong>Zhejiang University</strong>. I am passionate about multimodal
+                            large language models and embodied AI, and currently work on AI for Science.
                         </p>
                         <ul class="interests" aria-label="Research interests">
                             <li>MLLMs</li>
@@ -411,12 +396,12 @@
                     </figure>
                 </div>
 
-                <dl class="facts">
-                    <div class="fact"><dt>Next</dt><dd>Tsinghua<small>Incoming Ph.D., College of AI</small></dd></div>
-                    <div class="fact"><dt>GPA</dt><dd>4.68 / 5.0<small>Rank 8 / 100 · Zhejiang University</small></dd></div>
-                    <div class="fact"><dt>Papers</dt><dd>3<small>NeurIPS · CVPR · arXiv</small></dd></div>
-                    <div class="fact"><dt>Industry</dt><dd>Unitree<small>Embodied AI intern, 2025</small></dd></div>
-                </dl>
+<figure class="motto" lang="zh-CN">
+                    <blockquote>
+                        <p class="l1">每个时期都会永存，</p>
+                        <p class="l2">每个瞬间即<span class="hl">永恒</span>。</p>
+                    </blockquote>
+                </figure>
             </div>
         </section>
 
@@ -433,15 +418,16 @@
                             <h3 class="title">Tsinghua University</h3>
                             <p class="org">College of AI · Computer Science and Technology</p>
                         </div>
-                        <span class="chip">Incoming Ph.D.</span>
+                        <span class="chip">Ph.D. Student</span>
+                        <p class="meta"><span>2026 – present</span></p>
                     </article>
                     <article class="item edu">
                         <div>
                             <h3 class="title">Zhejiang University</h3>
                             <p class="org">Chu Kochen Honors College · Artificial Intelligence (Turing Class)</p>
                         </div>
-                        <span class="chip">Undergraduate</span>
-                        <p class="meta"><span>2022 – 2026</span><span>GPA <b>4.68 / 5.0</b></span><span>Rank <b>8 / 100</b></span></p>
+                        <span class="chip">B.Eng.</span>
+                        <p class="meta"><span>2022 – 2026</span><span>Graduated</span><span>GPA <b>4.68 / 5.0</b></span><span>Rank <b>8 / 100</b></span></p>
                     </article>
                 </div>
             </section>
@@ -451,7 +437,7 @@
                 <div class="sec-head">
                     <p class="eyebrow">02 — Publications</p>
                     <h2>Selected papers</h2>
-                    <p>Underlined name marks my authorship.</p>
+                    <p>Highlighted name marks my authorship.</p>
                 </div>
                 <div>
                     <article class="item pub">
@@ -459,7 +445,7 @@
                             <img src="brain4fm.png" alt="Overview figure of Brain4FMs" width="1162" height="545" loading="lazy">
                         </a>
                         <div>
-                            <p class="venue"><span class="chip">arXiv</span><span>2026</span></p>
+                            <p class="venue"><span class="chip">AAAI</span><span>2027</span></p>
                             <h3 class="title"><a href="https://arxiv.org/abs/2602.11558" target="_blank" rel="noopener">Brain4FMs: A Benchmark of Foundation Models for Electrical Brain Signal</a></h3>
                             <p class="authors">Fanqi Shen, Enhong Yang, Jiahe Li, Junru Hong, <span class="me">Xiaoran Pan</span>, Zhizhang Yuan, Meng Li, Yang Yang</p>
                             <p class="desc">An open benchmark and evaluation platform for Brain Foundation Models on electrical brain signals, organizing the field through a self-supervised learning taxonomy and a task-and-dataset view. It integrates 15 representative BFMs with 18 public datasets to analyze how pretraining data, SSL strategy, and model architecture influence downstream generalization and transfer.</p>
@@ -548,52 +534,10 @@
                 </div>
             </section>
 
-            <!-- 04 Honors -->
-            <section class="sec" id="honors">
-                <div class="sec-head">
-                    <p class="eyebrow">04 — Honors</p>
-                    <h2>Awards &amp; honors</h2>
-                </div>
-                <table class="sheet">
-                    <tbody>
-                        <tr>
-                            <td class="yr">2024</td>
-                            <td class="what"><h3 class="title">Huawei Elite Scholarship</h3><p>Only three recipients in the college, recognizing top-tier academic performance and overall excellence.</p></td>
-                            <td class="lvl"><span class="chip">Scholarship</span></td>
-                        </tr>
-                        <tr>
-                            <td class="yr">2024</td>
-                            <td class="what"><h3 class="title">China International College Students’ Innovation Competition</h3><p>National Bronze Award for innovation-oriented project development and interdisciplinary execution.</p></td>
-                            <td class="lvl"><span class="chip">National Bronze</span></td>
-                        </tr>
-                        <tr>
-                            <td class="yr">2024</td>
-                            <td class="what"><h3 class="title">MCM/ICM Mathematical Contest in Modeling</h3><p>Recognized for quantitative modeling, problem decomposition, and technical communication in an international contest.</p></td>
-                            <td class="lvl"><span class="chip">Meritorious Winner</span></td>
-                        </tr>
-                        <tr>
-                            <td class="yr">2023, 2024</td>
-                            <td class="what"><h3 class="title">Zhejiang Provincial Government Scholarship</h3><p>Received in consecutive years, reflecting consistent academic standing.</p></td>
-                            <td class="lvl"><span class="chip">Provincial</span></td>
-                        </tr>
-                        <tr>
-                            <td class="yr">2023</td>
-                            <td class="what"><h3 class="title">Top-tier Foundation Scholarship, Computer Science</h3><p>Awarded for exceptional performance in core computer science coursework.</p></td>
-                            <td class="lvl"><span class="chip">Scholarship</span></td>
-                        </tr>
-                        <tr>
-                            <td class="yr">2020</td>
-                            <td class="what"><h3 class="title">National High School Mathematics Competition</h3><p>Provincial First Prize.</p></td>
-                            <td class="lvl"><span class="chip">Provincial 1st</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- 05 Experience -->
+            <!-- 04 Experience -->
             <section class="sec" id="experience">
                 <div class="sec-head">
-                    <p class="eyebrow">05 — Experience</p>
+                    <p class="eyebrow">04 — Experience</p>
                     <h2>Experience</h2>
                 </div>
                 <div>
@@ -609,17 +553,9 @@
                         </article>
                     </div>
                     <div class="group">
-                        <span class="eyebrow">Teaching &amp; Service</span>
+                        <span class="eyebrow">Innovation &amp; Entrepreneurship</span>
                         <article class="item exp">
-                            <span class="period">2024 – 2025</span>
-                            <div>
-                                <h3 class="title">Teaching Assistant</h3>
-                                <p class="org">College of Computer Science, Zhejiang University</p>
-                                <p class="desc">Python Programming · Computer Systems I · Computer Organization</p>
-                            </div>
-                        </article>
-                        <article class="item exp">
-                            <span class="period">2023 – 2024</span>
+                            <span class="period">2023 – 2026</span>
                             <div>
                                 <h3 class="title">Software Team Member</h3>
                                 <p class="org">ZJU X-Lab <span class="muted">(浙江大学启真交叉学科创新创业实验室)</span></p>
@@ -631,11 +567,11 @@
             </section>
         </div>
 
-        <!-- 06 Contact -->
+        <!-- 05 Contact -->
         <section class="band" id="contact">
             <div class="wrap">
-                <p class="eyebrow">06 — Contact</p>
-                <h2>Get in touch<span style="color: var(--tomato)">.</span></h2>
+                <p class="eyebrow">05 — Contact</p>
+                <h2>Get in touch<span style="color: var(--accent)">.</span></h2>
                 <p class="addr">pixe1ran9e@gmail.com</p>
                 <div class="actions">
                     <a class="btn cta" href="mailto:pixe1ran9e@gmail.com">
@@ -647,7 +583,7 @@
                 </div>
                 <div class="foot">
                     <span>© 2026 Xiaoran Pan</span>
-                    <span>Zhejiang University · Hangzhou</span>
+                    <span>College of AI, Tsinghua University · Beijing</span>
                 </div>
             </div>
         </section>
