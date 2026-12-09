@@ -4,1004 +4,712 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xiaoran Pan</title>
+    <meta name="description" content="Xiaoran Pan — Turing Class, Zhejiang University; incoming Ph.D. student at Tsinghua University. Research on multimodal LLMs, embodied AI and AI for Science.">
+    <meta name="theme-color" content="#FFF7EC">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Xiaoran Pan">
+    <meta property="og:description" content="MLLMs · Embodied AI · AI for Science. Zhejiang University → Tsinghua University.">
+    <meta property="og:url" content="https://norangehere.github.io/">
+    <meta property="og:image" content="https://norangehere.github.io/photo.jpg">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /*
+         * Design notes
+         * Palette, three roles only (≈ 63 / 28 / 9):
+         *   base   paper  #FFF7EC  — page background, never pure white
+         *   main   cobalt #1059B5  — links, labels, primary button, photo block
+         *   accent tomato #ED4431  — used sparingly: name dot, own-name underline, status marks, contact CTA
+         *   ink #16181D / muted #6E675C are neutrals for text.
+         * Flat fills only: no gradients, no shadows, no glass.
+         * One display face (Fraunces, editorial serif) set large; Inter for reading; JetBrains Mono for labels.
+         * One signature motion: the name's weight follows the cursor (fine pointers only, off for reduced motion).
+         */
         :root {
-            --bg-primary: #ffffff;
-            --bg-secondary: #f8f9fa;
-            --bg-tertiary: #e9ecef;
-            --text-primary: #1a1a2e;
-            --text-secondary: #4a4a68;
-            --text-muted: #868e96;
-            --accent: #2563eb;
-            --accent-light: #dbeafe;
-            --border: #dee2e6;
-            --radius: 12px;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --sidebar-width: 320px;
+            --paper: #FFF7EC;
+            --cobalt: #1059B5;
+            --tomato: #ED4431;
+            --ink: #16181D;
+            --ink-2: #3A3833;
+            --muted: #6E675C;
+            --rule: rgba(22, 24, 29, .14);
+            --tint: rgba(16, 89, 181, .07);
+
+            --serif: "Fraunces", "Noto Serif SC", "Songti SC", Georgia, serif;
+            --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+            --maxw: 1180px;
+            --gutter: clamp(20px, 4vw, 48px);
+            --bar: 56px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { box-sizing: border-box; }
+        * { margin: 0; padding: 0; }
 
-        html {
-            scroll-behavior: smooth;
+        html { -webkit-text-size-adjust: 100%; }
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Sidebar Layout */
-        .layout {
-            display: grid;
-            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-            min-height: 100vh;
-        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        ::selection { background: var(--cobalt); color: var(--paper); }
+        :focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
 
-        /* Sidebar */
-        .sidebar {
-            position: fixed;
-            width: var(--sidebar-width);
-            height: 100vh;
-            padding: 2.5rem 1.5rem;
-            border-right: 1px solid var(--border);
-            background: var(--bg-secondary);
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
+        .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 
-        .sidebar-top {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .avatar {
-            display: block;
-            width: 150px;
-            height: 220px;
-            border-radius: 14px;
-            object-fit: cover;
-            object-position: center top;
-            border: 4px solid var(--bg-primary);
-            box-shadow: var(--shadow);
-            margin: 0 auto 1.25rem;
-        }
-
-        .sidebar h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar .subtitle {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-
-        .sidebar .description {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .sidebar .links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-        }
-
-        .sidebar .links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1rem;
-            border-radius: var(--radius);
-            text-decoration: none;
-            font-size: 0.85rem;
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 12px;
             font-weight: 500;
-            transition: all 0.2s;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--cobalt);
         }
 
-        .sidebar .links a.primary {
-            background: var(--text-primary);
-            color: white;
+        .skip {
+            position: absolute; left: -9999px; top: 0;
+            background: var(--ink); color: var(--paper);
+            padding: 8px 14px; font-family: var(--mono); font-size: 12px; z-index: 20;
         }
+        .skip:focus { left: 12px; top: 12px; }
 
-        .sidebar .links a.primary:hover {
-            background: #2d2d4a;
+        /* ---------- Top bar ---------- */
+        .topbar {
+            position: sticky; top: 0; z-index: 10;
+            background: var(--paper);
+            border-bottom: 1px solid var(--rule);
         }
-
-        .sidebar .links a.secondary {
-            border: 1px solid var(--border);
-            color: var(--text-primary);
+        .topbar .wrap {
+            height: var(--bar);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
         }
-
-        .sidebar .links a.secondary:hover {
-            border-color: var(--text-primary);
-        }
-
-        .sidebar .links svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Sidebar Navigation */
-        .sidebar-nav {
-            margin-top: auto;
-        }
-
-        .sidebar-nav ul {
-            list-style: none;
-        }
-
-        .sidebar-nav li {
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar-nav a {
-            display: block;
-            padding: 0.5rem 0;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .sidebar-nav a:hover {
-            color: var(--accent);
-        }
-
-        /* Main Content */
-        .main {
-            grid-column: 2;
-            padding: 3rem 4rem;
-            min-width: 0;
-        }
-
-        /* Section */
-        section {
-            margin-bottom: 3rem;
-            padding-bottom: 3rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        section:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .section-header h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--mono); font-size: 12px; font-weight: 500;
+            letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
             white-space: nowrap;
         }
+        .brand i { width: 9px; height: 9px; background: var(--tomato); display: inline-block; }
 
-        .section-header .line {
-            flex: 1;
-            height: 1px;
-            background: var(--border);
+        .nav ol { list-style: none; display: flex; gap: 22px; counter-reset: nav; }
+        .nav li { counter-increment: nav; }
+        .nav a {
+            display: block; padding: 17px 0 15px;
+            font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--muted); text-decoration: none;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
         }
+        .nav a::before { content: counter(nav, decimal-leading-zero) " "; color: var(--cobalt); opacity: .7; }
+        .nav a:hover { color: var(--ink); }
+        .nav a.active { color: var(--ink); border-bottom-color: var(--cobalt); }
+
+        /* ---------- Hero ---------- */
+        .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+            gap: clamp(32px, 6vw, 88px);
+            align-items: end;
+        }
+
+        .name {
+            font-family: var(--serif);
+            font-weight: 360;
+            font-variation-settings: "opsz" 144, "wght" 360;
+            font-size: clamp(64px, 11.5vw, 168px);
+            line-height: .88;
+            letter-spacing: -.025em;
+            margin: 22px 0 32px;
+            user-select: none;
+        }
+        .name .line { display: block; white-space: nowrap; }
+        .name .ch { display: inline-block; }
+        .name .dot { color: var(--tomato); }
+
+        .bio { max-width: 58ch; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: var(--ink-2); }
+        .bio strong { color: var(--ink); font-weight: 600; }
+
+        .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; }
+        .interests li {
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+            border: 1px solid var(--ink); border-radius: 999px; padding: 5px 12px;
+        }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px; border-radius: 999px;
+            font-size: 14px; font-weight: 500; text-decoration: none;
+            border: 1px solid var(--ink);
+            transition: background-color .15s, color .15s, border-color .15s;
+        }
+        .btn svg { width: 15px; height: 15px; flex: none; }
+        .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--paper); }
+        .btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+        .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+        .portrait { position: relative; margin: 0 14px 14px 0; }
+        .portrait::before {
+            content: ""; position: absolute; inset: 0;
+            transform: translate(14px, 14px);
+            background: var(--cobalt);
+        }
+        .portrait img {
+            position: relative; width: 100%; height: auto; aspect-ratio: 953 / 1400;
+            object-fit: cover; object-position: center top;
+            border: 1px solid var(--ink);
+        }
+
+        /* ---------- Fact strip ---------- */
+        .facts {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+            margin-top: clamp(40px, 6vw, 72px);
+        }
+        .fact { padding: 18px 20px 20px; border-left: 1px solid var(--rule); }
+        .fact:first-child { border-left: 0; padding-left: 0; }
+        .fact dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+        .fact dd {
+            font-family: var(--serif); font-variation-settings: "opsz" 72;
+            font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; margin-top: 6px;
+        }
+        .fact dd small { font-family: var(--sans); font-size: 13px; color: var(--muted); display: block; margin-top: 4px; line-height: 1.4; }
+
+        /* ---------- Sections ---------- */
+        .sec {
+            display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px;
+            padding: clamp(48px, 7vw, 88px) 0;
+            border-top: 1px solid var(--ink);
+            scroll-margin-top: var(--bar);
+        }
+        .sec:first-child { border-top: 0; }
+        .sec-head { position: sticky; top: calc(var(--bar) + 28px); align-self: start; }
+        .sec-head h2 {
+            font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 72;
+            font-size: clamp(30px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.01em; margin-top: 10px;
+        }
+        .sec-head p { font-size: 14px; color: var(--muted); margin-top: 12px; max-width: 24ch; }
+
+        .item { padding: 28px 0; border-top: 1px solid var(--rule); }
+        .item:first-child { padding-top: 0; border-top: 0; }
+        .item:last-child { padding-bottom: 0; }
+
+        .title {
+            font-family: var(--serif); font-weight: 500; font-variation-settings: "opsz" 36;
+            font-size: clamp(20px, 1.9vw, 23px); line-height: 1.28; letter-spacing: -.005em;
+        }
+        .title a { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; }
+        .title a:hover { color: var(--cobalt); background-size: 100% 1px; }
+
+        .chip {
+            display: inline-block;
+            font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--cobalt); border: 1px solid var(--cobalt); border-radius: 3px; padding: 2px 8px;
+        }
+        .mark { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+        .mark::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--tomato); margin-right: 8px; vertical-align: 1px; }
+
+        .desc { font-size: 15px; color: var(--ink-2); margin-top: 10px; }
+        .muted { color: var(--muted); }
 
         /* Education */
-        .education-grid {
-            display: grid;
-            gap: 1rem;
-        }
+        .edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
+        .edu > .chip { align-self: start; justify-self: start; }
+        .edu .org { font-size: 15px; color: var(--ink-2); margin-top: 4px; }
+        .edu .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 8px; }
+        .edu .meta b { color: var(--ink); font-weight: 500; }
 
-        .education-card {
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            padding: 1.25rem 1.5rem;
-            border: 1px solid var(--border);
+        /* Publications */
+        .pub { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+        .pub .thumb {
+            display: block; align-self: start;
+            background: #fff; border: 1px solid var(--rule); padding: 8px;
+            transition: border-color .15s;
         }
-
-        .education-card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
+        .pub .thumb:hover { border-color: var(--cobalt); }
+        .pub .thumb img { width: 100%; height: auto; }
+        .pub .venue { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .pub .venue span:last-child { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+        .authors { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+        .authors .me {
+            color: var(--ink); font-weight: 600;
+            text-decoration: underline; text-decoration-color: var(--tomato);
+            text-decoration-thickness: 2px; text-underline-offset: 3px;
         }
-
-        .education-card .school {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            margin-bottom: 0.5rem;
+        .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+        .links a {
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+            color: var(--cobalt); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px;
         }
-
-        .education-card .meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .education-card .expected {
-            display: inline-block;
-            background: var(--accent-light);
-            color: var(--accent);
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            margin-left: 0.5rem;
-        }
-
-        /* Paper Card */
-        .paper-card {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .paper-card:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .paper-image {
-            width: 280px;
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            overflow: hidden;
-        }
-
-        .paper-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .paper-content h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 0.4rem;
-        }
-
-        .paper-content h3 a {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .paper-content h3 a:hover {
-            color: var(--accent);
-            text-decoration: underline;
-        }
-
-        .paper-authors {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.3rem;
-        }
-
-        .paper-authors .me {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .paper-venue {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .paper-venue .tag {
-            display: inline-block;
-            background: var(--accent-light);
-            color: var(--accent);
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 500;
-            margin-right: 0.4rem;
-        }
-
-        .paper-desc {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* Honors */
-        .honors-overview {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .honors-stat {
-            padding: 1rem 1.1rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background:
-                linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0.02)),
-                var(--bg-secondary);
-        }
-
-        .honors-stat strong {
-            display: block;
-            font-size: 1.2rem;
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 0.45rem;
-            color: var(--text-primary);
-        }
-
-        .honors-stat span {
-            display: block;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .honors-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .honor-card {
-            position: relative;
-            padding: 1.15rem 1.2rem 1.15rem 1.35rem;
-            border: 1px solid var(--border);
-            border-radius: calc(var(--radius) + 2px);
-            background: var(--bg-primary);
-            box-shadow: 0 18px 40px -32px rgba(26, 26, 46, 0.45);
-            overflow: hidden;
-        }
-
-        .honor-card::before {
-            content: '';
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: 4px;
-            background: linear-gradient(180deg, #2563eb, #60a5fa);
-        }
-
-        .honor-card-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.7rem;
-        }
-
-        .honor-card h3 {
-            font-size: 0.96rem;
-            font-weight: 600;
-            line-height: 1.45;
-        }
-
-        .honor-year {
-            flex-shrink: 0;
-            padding: 0.28rem 0.62rem;
-            border-radius: 999px;
-            background: var(--accent-light);
-            color: var(--accent);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-        }
-
-        .honor-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 0.65rem;
-        }
-
-        .honor-meta span {
-            padding: 0.2rem 0.52rem;
-            border-radius: 999px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.72rem;
-            font-weight: 500;
-        }
-
-        .honor-note {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
+        .links a:hover { color: var(--ink); }
 
         /* Projects */
-        .projects-grid {
-            display: grid;
-            gap: 1rem;
-        }
+        .proj { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; }
+        .proj .idx { font-family: var(--mono); font-size: 12px; color: var(--cobalt); padding-top: 6px; }
+        .proj .mark { display: block; margin-top: 8px; }
+        .bullets { list-style: none; margin-top: 12px; }
+        .bullets li { position: relative; padding-left: 22px; font-size: 15px; color: var(--ink-2); }
+        .bullets li + li { margin-top: 4px; }
+        .bullets li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+        .tags { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; letter-spacing: .02em; }
 
-        .project-card {
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-        }
-
-        .project-header {
-            padding: 1rem 1.25rem;
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .project-header h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .project-header .status {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
-            background: var(--accent-light);
-            color: var(--accent);
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        .project-body {
-            padding: 1.25rem;
-        }
-
-        .project-body p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-highlights {
-            display: grid;
-            gap: 0.4rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-highlights li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        .project-highlights li::before {
-            content: '';
-            width: 4px;
-            height: 4px;
-            background: var(--accent);
-            border-radius: 50%;
-            margin-top: 0.4rem;
-            flex-shrink: 0;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-        }
-
-        .project-tags span {
-            padding: 0.2rem 0.5rem;
-            background: var(--bg-tertiary);
-            border-radius: 4px;
-            font-size: 0.7rem;
-            color: var(--text-secondary);
-        }
+        /* Honors (data sheet) */
+        .sheet { width: 100%; border-collapse: collapse; }
+        .sheet td { padding: 18px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+        .sheet tr:first-child td { border-top: 0; padding-top: 0; }
+        .sheet .yr { width: 112px; font-family: var(--mono); font-size: 13px; color: var(--cobalt); padding-top: 22px; }
+        .sheet tr:first-child .yr { padding-top: 4px; }
+        .sheet .what .title { font-size: 19px; }
+        .sheet .what p { font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 62ch; }
+        .sheet .lvl { width: 200px; text-align: right; padding-top: 22px; padding-left: 16px; }
+        .sheet tr:first-child .lvl { padding-top: 4px; }
 
         /* Experience */
-        .experience-list {
-            display: grid;
-            gap: 0.75rem;
+        .group + .group { margin-top: 44px; }
+        .group > .eyebrow { display: block; margin-bottom: 18px; }
+        .exp { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; }
+        .exp .period { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+        .exp .org { font-size: 15px; color: var(--ink-2); margin-top: 2px; }
+
+        /* ---------- Contact band ---------- */
+        .band { background: var(--ink); color: var(--paper); margin-top: clamp(24px, 4vw, 48px); scroll-margin-top: var(--bar); }
+        .band .wrap { padding-top: clamp(56px, 8vw, 104px); padding-bottom: 32px; }
+        .band .eyebrow { color: var(--tomato); }
+        .band h2 {
+            font-family: var(--serif); font-weight: 420; font-variation-settings: "opsz" 96, "wght" 420;
+            font-size: clamp(44px, 7vw, 96px); line-height: .95; letter-spacing: -.02em; margin: 18px 0 28px;
+        }
+        .band .addr { font-family: var(--mono); font-size: 14px; color: rgba(255, 247, 236, .72); margin-bottom: 26px; }
+        .band .btn { border-color: var(--paper); color: var(--paper); }
+        .band .btn.cta { background: var(--tomato); border-color: var(--tomato); color: var(--ink); }
+        .band .btn.cta:hover { background: var(--paper); border-color: var(--paper); }
+        .band .btn.ghost:hover { background: var(--paper); color: var(--ink); }
+        .foot {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+            margin-top: clamp(56px, 8vw, 96px); padding-top: 20px;
+            border-top: 1px solid rgba(255, 247, 236, .18);
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(255, 247, 236, .6);
         }
 
-        .experience-item {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 1rem;
-            padding: 1rem 1.25rem;
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1020px) {
+            .nav ol { gap: 16px; }
+            .sec { grid-template-columns: 1fr; gap: 28px; }
+            .sec-head { position: static; }
+            .sec-head p { max-width: none; }
+        }
+        @media (max-width: 820px) {
+            .topbar .wrap { gap: 16px; }
+            .nav { overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+            .nav::-webkit-scrollbar { display: none; }
+            .nav a::before { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .name { font-size: clamp(64px, 19vw, 150px); }
+            .portrait { max-width: 240px; order: -1; }
+            .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+            .fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
+            .pub { grid-template-columns: 1fr; gap: 16px; }
+            .pub .thumb { max-width: 420px; }
+            .sheet tr { display: grid; grid-template-columns: 1fr auto; }
+            .sheet td { border-top: 0; }
+            .sheet tr + tr { border-top: 1px solid var(--rule); }
+            .sheet .yr { width: auto; padding: 18px 0 0; grid-row: 1; grid-column: 1; }
+            .sheet .lvl { width: auto; padding: 16px 0 0 12px; grid-row: 1; grid-column: 2; }
+            .sheet .what { grid-row: 2; grid-column: 1 / -1; padding-top: 6px; }
+            .sheet tr:first-child .yr, .sheet tr:first-child .lvl { padding-top: 0; }
+            .exp { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .brand span { display: none; }
+            .edu { grid-template-columns: 1fr; }
+            .proj { grid-template-columns: 1fr; }
+            .proj .idx { padding: 0 0 4px; }
         }
 
-        .experience-item h4 {
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 0.15rem;
-        }
-
-        .experience-item .org {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .experience-item .desc {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        .experience-item .period {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            text-align: right;
-            white-space: nowrap;
-        }
-
-        .exp-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        /* Contact */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.85rem 1rem;
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.2s;
-        }
-
-        .contact-item:hover {
-            border-color: var(--accent);
-        }
-
-        .contact-item svg {
-            width: 16px;
-            height: 16px;
-            color: var(--text-muted);
-        }
-
-        .contact-item span {
-            font-size: 0.85rem;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        /* Mobile */
-        @media (max-width: 900px) {
-            .layout {
-                grid-template-columns: 1fr;
-            }
-
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                padding: 2rem 1.5rem;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .sidebar-top {
-                flex: initial;
-                display: block;
-                margin-bottom: 0;
-            }
-
-            .main {
-                grid-column: auto;
-                margin-left: 0;
-                padding: 2rem 1.5rem;
-            }
-
-            .sidebar-nav {
-                margin-top: 1.5rem;
-            }
-
-            .sidebar-nav ul {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-
-            .sidebar-nav li {
-                margin-bottom: 0;
-            }
-
-            .paper-card {
-                grid-template-columns: 1fr;
-            }
-
-            .paper-image {
-                width: 100%;
-                height: 120px;
-            }
-
-            .experience-item {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-item .period {
-                text-align: left;
-            }
-
-            .honors-overview,
-            .honors-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .honor-card-header {
-                flex-direction: column;
-            }
+        @media print {
+            .topbar, .skip { display: none; }
+            body { background: #fff; }
+            .sec-head { position: static; }
+            .band { background: #fff; color: var(--ink); }
+            .band .addr, .foot { color: var(--muted); }
         }
     </style>
 </head>
 <body>
-    <div class="layout">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-top">
-                <img src="photo.jpg?v=20260704-2246" alt="Xiaoran Pan" class="avatar">
-                <h1>Xiaoran Pan</h1>
-                <p class="description">Passionate about artificial intelligence with a focus on MLLMs and Embodied AI. Currently working on AI for Science.</p>
-                <div class="links">
-                    <a href="https://norangehere.github.io/zju-learning/" target="_blank" class="primary">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
-                        Personal Notebook
-                    </a>
-                    <a href="mailto:pixe1ran9e@gmail.com" class="secondary">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                        Contact Me
-                    </a>
-                </div>
-            </div>
-            <nav class="sidebar-nav">
-                <ul>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#top" aria-label="Xiaoran Pan, back to top"><i></i><span>Xiaoran Pan</span></a>
+            <nav class="nav" aria-label="Sections">
+                <ol>
                     <li><a href="#education">Education</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#honors">Awards</a></li>
+                    <li><a href="#honors">Honors</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#contact">Contact</a></li>
-                </ul>
+                </ol>
             </nav>
-        </aside>
+        </div>
+    </header>
 
-        <!-- Main Content -->
-        <main class="main">
-            <section id="education">
-                <div class="section-header">
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div>
+                        <p class="eyebrow">AI Researcher · Zhejiang University → Tsinghua University</p>
+                        <h1 class="name" aria-label="Xiaoran Pan" data-kinetic>
+                            <span class="line" aria-hidden="true">Xiaoran</span>
+                            <span class="line" aria-hidden="true">Pan<span class="dot">.</span></span>
+                        </h1>
+                        <p class="bio">
+                            I study Artificial Intelligence in the <strong>Turing Class</strong> of Chu Kochen Honors College,
+                            <strong>Zhejiang University</strong>, and will join <strong>Tsinghua University</strong> as a Ph.D. student.
+                            I am passionate about multimodal large language models and embodied AI, and currently work on AI for Science.
+                        </p>
+                        <ul class="interests" aria-label="Research interests">
+                            <li>MLLMs</li>
+                            <li>Embodied AI</li>
+                            <li>AI for Science</li>
+                        </ul>
+                        <div class="actions">
+                            <a class="btn primary" href="mailto:pixe1ran9e@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                Email
+                            </a>
+                            <a class="btn ghost" href="https://github.com/norangehere" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                                GitHub
+                            </a>
+                            <a class="btn ghost" href="https://norangehere.github.io/zju-learning/" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.83 5.48 9.25 5 7.5 5S4.17 5.48 3 6.25v13C4.17 18.48 5.75 18 7.5 18s3.33.48 4.5 1.25m0-13C13.17 5.48 14.75 5 16.5 5s3.33.48 4.5 1.25v13C19.83 18.48 18.25 18 16.5 18s-3.33.48-4.5 1.25"/></svg>
+                                Notebook
+                            </a>
+                        </div>
+                    </div>
+                    <figure class="portrait">
+                        <img src="photo.jpg" alt="Portrait of Xiaoran Pan" width="953" height="1400">
+                    </figure>
+                </div>
+
+                <dl class="facts">
+                    <div class="fact"><dt>Next</dt><dd>Tsinghua<small>Incoming Ph.D., College of AI</small></dd></div>
+                    <div class="fact"><dt>GPA</dt><dd>4.68 / 5.0<small>Rank 8 / 100 · Zhejiang University</small></dd></div>
+                    <div class="fact"><dt>Papers</dt><dd>3<small>NeurIPS · CVPR · arXiv</small></dd></div>
+                    <div class="fact"><dt>Industry</dt><dd>Unitree<small>Embodied AI intern, 2025</small></dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <!-- 01 Education -->
+            <section class="sec" id="education">
+                <div class="sec-head">
+                    <p class="eyebrow">01 — Education</p>
                     <h2>Education</h2>
-                    <div class="line"></div>
                 </div>
-                <div class="education-grid">
-                    <div class="education-card">
-                        <h3>Tsinghua University </h3>
-                        <p class="school">College AI · Computer Science and Technology</p>
-                        <div class="meta">
-                            <span>Incoming Ph.D.</span>
+                <div>
+                    <article class="item edu">
+                        <div>
+                            <h3 class="title">Tsinghua University</h3>
+                            <p class="org">College of AI · Computer Science and Technology</p>
                         </div>
-                    </div>
-                    <div class="education-card">
-                        <h3>Zhejiang University</h3>
-                        <p class="school">Chu Kochen Honors College · Artificial Intelligence (Turing Class)</p>
-                        <div class="meta">
-                            <span>2022 - 2026</span>
-                            <span>GPA 4.68 / 5.0</span>
-                            <span>Rank 8 / 100</span>
+                        <span class="chip">Incoming Ph.D.</span>
+                    </article>
+                    <article class="item edu">
+                        <div>
+                            <h3 class="title">Zhejiang University</h3>
+                            <p class="org">Chu Kochen Honors College · Artificial Intelligence (Turing Class)</p>
                         </div>
-                    </div>
+                        <span class="chip">Undergraduate</span>
+                        <p class="meta"><span>2022 – 2026</span><span>GPA <b>4.68 / 5.0</b></span><span>Rank <b>8 / 100</b></span></p>
+                    </article>
                 </div>
             </section>
 
-            <section id="publications">
-                <div class="section-header">
-                    <h2>Publications</h2>
-                    <div class="line"></div>
+            <!-- 02 Publications -->
+            <section class="sec" id="publications">
+                <div class="sec-head">
+                    <p class="eyebrow">02 — Publications</p>
+                    <h2>Selected papers</h2>
+                    <p>Underlined name marks my authorship.</p>
                 </div>
+                <div>
+                    <article class="item pub">
+                        <a class="thumb" href="https://arxiv.org/abs/2602.11558" target="_blank" rel="noopener" aria-label="Brain4FMs on arXiv">
+                            <img src="brain4fm.png" alt="Overview figure of Brain4FMs" width="1162" height="545" loading="lazy">
+                        </a>
+                        <div>
+                            <p class="venue"><span class="chip">arXiv</span><span>2026</span></p>
+                            <h3 class="title"><a href="https://arxiv.org/abs/2602.11558" target="_blank" rel="noopener">Brain4FMs: A Benchmark of Foundation Models for Electrical Brain Signal</a></h3>
+                            <p class="authors">Fanqi Shen, Enhong Yang, Jiahe Li, Junru Hong, <span class="me">Xiaoran Pan</span>, Zhizhang Yuan, Meng Li, Yang Yang</p>
+                            <p class="desc">An open benchmark and evaluation platform for Brain Foundation Models on electrical brain signals, organizing the field through a self-supervised learning taxonomy and a task-and-dataset view. It integrates 15 representative BFMs with 18 public datasets to analyze how pretraining data, SSL strategy, and model architecture influence downstream generalization and transfer.</p>
+                            <p class="links"><a href="https://arxiv.org/abs/2602.11558" target="_blank" rel="noopener">arXiv ↗</a><a href="https://arxiv.org/pdf/2602.11558" target="_blank" rel="noopener">PDF ↗</a></p>
+                        </div>
+                    </article>
 
-                <article class="paper-card">
-                    <div class="paper-image" style="aspect-ratio: 1162/545;">
-                        <img src="brain4fm.png" alt="Brain4FMs">
-                    </div>
-                    <div class="paper-content">
-                        <h3><a href="https://arxiv.org/abs/2602.11558" target="_blank">Brain4FMs: A Benchmark of Foundation Models for Electrical Brain Signal</a></h3>
-                        <p class="paper-authors">Fanqi Shen, Enhong Yang, Jiahe Li, Junru Hong, <span class="me">Xiaoran Pan</span>, Zhizhang Yuan, Meng Li, Yang Yang</p>
-                        <p class="paper-venue"><span class="tag">arXiv</span>2026</p>
-                        <p class="paper-desc">Presents an open benchmark and evaluation platform for Brain Foundation Models on electrical brain signals, organizing the field through a self-supervised learning taxonomy and a task-and-dataset view. The work integrates 15 representative BFMs with 18 public datasets to analyze how pretraining data, SSL strategy, and model architecture influence downstream generalization and transfer.</p>
-                    </div>
-                </article>
+                    <article class="item pub">
+                        <a class="thumb" href="https://arxiv.org/abs/2512.00076" target="_blank" rel="noopener" aria-label="Arcadia on arXiv">
+                            <img src="arcadia.png" alt="Overview figure of Arcadia" width="1148" height="687" loading="lazy">
+                        </a>
+                        <div>
+                            <p class="venue"><span class="chip">CVPR</span><span>2026</span></p>
+                            <h3 class="title"><a href="https://arxiv.org/abs/2512.00076" target="_blank" rel="noopener">Arcadia: Toward a Full-Lifecycle Framework for Embodied Lifelong Learning</a></h3>
+                            <p class="authors">Minghe Gao, Juncheng Li, Yuze Lin, Xuqi Liu, Jiaming Ji, <span class="me">Xiaoran Pan</span>, Zihan Xu, Xian Li, Mingjie Li, Wei Ji, Rong Wei, Rui Tang, Qizhou Wang, Kai Shen, Jun Xiao, Qi Wu, Siliang Tang, Yueting Zhuang</p>
+                            <p class="desc">A closed-loop, full-lifecycle framework for embodied lifelong learning, arguing that real progress requires tightly coupling data acquisition, scene reconstruction and augmentation, shared multimodal representation learning, and sim-from-real evaluation. The end-to-end improvement loop yields consistent gains on navigation and manipulation benchmarks while transferring robustly to physical robots.</p>
+                            <p class="links"><a href="https://arxiv.org/abs/2512.00076" target="_blank" rel="noopener">arXiv ↗</a><a href="https://arxiv.org/pdf/2512.00076" target="_blank" rel="noopener">PDF ↗</a></p>
+                        </div>
+                    </article>
 
-                <article class="paper-card">
-                    <div class="paper-image" style="aspect-ratio: 1148/687;">
-                        <img src="arcadia.png" alt="Arcadia">
-                    </div>
-                    <div class="paper-content">
-                        <h3><a href="https://arxiv.org/abs/2512.00076" target="_blank">Arcadia: Toward a Full-Lifecycle Framework for Embodied Lifelong Learning</a></h3>
-                        <p class="paper-authors">Minghe Gao, Juncheng Li, Yuze Lin, Xuqi Liu, Jiaming Ji, <span class="me">Xiaoran Pan</span>, Zihan Xu, Xian Li, Mingjie Li, Wei Ji, Rong Wei, Rui Tang, Qizhou Wang, Kai Shen, Jun Xiao, Qi Wu, Siliang Tang, Yueting Zhuang</p>
-                        <p class="paper-venue"><span class="tag">CVPR</span>2025</p>
-                        <p class="paper-desc">Proposes a closed-loop full-lifecycle framework for embodied lifelong learning, arguing that real progress requires tightly coupling data acquisition, scene reconstruction and augmentation, shared multimodal representation learning, and sim-from-real evaluation. Arcadia shows that this end-to-end improvement loop yields consistent gains on navigation and manipulation benchmarks while transferring robustly to physical robots.</p>
-                    </div>
-                </article>
-
-                <article class="paper-card">
-                    <div class="paper-image" style="aspect-ratio: 1302/579;">
-                        <img src="gresuite.png" alt="GRE Suite">
-                    </div>
-                    <div class="paper-content">
-                        <h3><a href="https://arxiv.org/abs/2505.18700" target="_blank">GRE Suite: Geo-localization Inference via Fine-Tuned Vision-Language Models and Enhanced Reasoning Chains</a></h3>
-                        <p class="paper-authors">Chun Wang, Xiaojun Ye, <span class="me">Xiaoran Pan</span>, Zihao Wang, Haofan Wang, Yiren Song</p>
-                        <p class="paper-venue"><span class="tag">NeurIPS</span>2025</p>
-                        <p class="paper-desc">Introduces a reasoning-augmented geo-localization framework built around three components: the GRE30K reasoning dataset, a multi-stage GRE model for progressively inferring scene attributes and local details, and GREval-Bench for evaluating localization from continent and country level down to city and street level. The method improves both accuracy and interpretability over prior VLM-based geo-localization approaches.</p>
-                    </div>
-                </article>
+                    <article class="item pub">
+                        <a class="thumb" href="https://arxiv.org/abs/2505.18700" target="_blank" rel="noopener" aria-label="GRE Suite on arXiv">
+                            <img src="gresuite.png" alt="Overview figure of GRE Suite" width="1302" height="579" loading="lazy">
+                        </a>
+                        <div>
+                            <p class="venue"><span class="chip">NeurIPS</span><span>2025</span></p>
+                            <h3 class="title"><a href="https://arxiv.org/abs/2505.18700" target="_blank" rel="noopener">GRE Suite: Geo-localization Inference via Fine-Tuned Vision-Language Models and Enhanced Reasoning Chains</a></h3>
+                            <p class="authors">Chun Wang, Xiaojun Ye, <span class="me">Xiaoran Pan</span>, Zihao Wang, Haofan Wang, Yiren Song</p>
+                            <p class="desc">A reasoning-augmented geo-localization framework built around three components: the GRE30K reasoning dataset, a multi-stage GRE model that progressively infers scene attributes and local details, and GREval-Bench for evaluating localization from continent and country level down to city and street level. It improves both accuracy and interpretability over prior VLM-based geo-localization approaches.</p>
+                            <p class="links"><a href="https://arxiv.org/abs/2505.18700" target="_blank" rel="noopener">arXiv ↗</a><a href="https://arxiv.org/pdf/2505.18700" target="_blank" rel="noopener">PDF ↗</a></p>
+                        </div>
+                    </article>
+                </div>
             </section>
 
-            <section id="projects">
-                <div class="section-header">
+            <!-- 03 Projects -->
+            <section class="sec" id="projects">
+                <div class="sec-head">
+                    <p class="eyebrow">03 — Projects</p>
                     <h2>Projects</h2>
-                    <div class="line"></div>
                 </div>
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h3>Intelligent Archaeology Toolkit (智载千古)</h3>
-                            <span class="status">National Bronze · Patent</span>
-                        </div>
-                        <div class="project-body">
-                            <p>Developed an archaeology toolkit using image segmentation foundation models for document layout analysis and information extraction from archaeological reports.</p>
-                            <ul class="project-highlights">
+                <div>
+                    <article class="item proj">
+                        <span class="idx">P.01</span>
+                        <div>
+                            <h3 class="title">Intelligent Archaeology Toolkit <span class="muted">(智载千古)</span></h3>
+                            <span class="mark">National Bronze · Patent</span>
+                            <p class="desc">An archaeology toolkit that uses image segmentation foundation models for document layout analysis and information extraction from archaeological reports.</p>
+                            <ul class="bullets">
                                 <li>Collaborated with experts from Liangdu Museum</li>
-                                <li>Processing speed under 1 second per page with 85%+ accuracy</li>
+                                <li>Under 1 second per page with 85%+ accuracy</li>
                                 <li>Patent granted: CN119693633B</li>
                             </ul>
-                            <div class="project-tags">
-                                <span>Computer Vision</span>
-                                <span>YOLO</span>
-                                <span>OCR</span>
-                            </div>
+                            <p class="tags">Computer Vision / YOLO / OCR</p>
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h3>H!PONG (嗨碰)</h3>
-                            <span class="status">Douyin AI 2025 · Third Prize</span>
-                        </div>
-                        <div class="project-body">
-                            <p>An AI-powered project developed for the Douyin AI Creator competition, creating innovative solutions through generative AI technologies.</p>
-                            <ul class="project-highlights">
-                                <li>Awarded Third Prize among hundreds of competing teams</li>
-                                <li>Innovative application of AI in creative content generation</li>
-                            </ul>
-                            <div class="project-tags">
-                                <span>Generative AI</span>
-                                <span>Creative AI</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h3>Rendered Video Quality Assessment</h3>
-                            <span class="status">SRTP Excellent</span>
-                        </div>
-                        <div class="project-body">
-                            <p>Constructed ReVQ-2k dataset (2,000 videos, 57,450 ratings) and developed a dual-stream no-reference video quality assessment model.</p>
-                            <ul class="project-highlights">
+                    <article class="item proj">
+                        <span class="idx">P.02</span>
+                        <div>
+                            <h3 class="title">Rendered Video Quality Assessment</h3>
+                            <span class="mark">SRTP · Excellent</span>
+                            <p class="desc">Built the ReVQ-2k dataset (2,000 videos, 57,450 ratings) and a dual-stream no-reference video quality assessment model.</p>
+                            <ul class="bullets">
                                 <li>Established OA-MOS and TS-MOS rating dimensions</li>
-                                <li>Proposed dual-stream model assessing frame quality and temporal consistency</li>
-                                <li>Project completed with "Excellent" rating (top 30%)</li>
+                                <li>Dual-stream model assessing frame quality and temporal consistency</li>
+                                <li>Completed with an “Excellent” rating (top 30%)</li>
                             </ul>
-                            <div class="project-tags">
-                                <span>Video Quality</span>
-                                <span>Deep Learning</span>
-                                <span>Computer Graphics</span>
-                            </div>
+                            <p class="tags">Video Quality / Deep Learning / Computer Graphics</p>
+                        </div>
+                    </article>
+
+                    <article class="item proj">
+                        <span class="idx">P.03</span>
+                        <div>
+                            <h3 class="title">H!PONG <span class="muted">(嗨碰)</span></h3>
+                            <span class="mark">Douyin AI 2025 · Third Prize</span>
+                            <p class="desc">An AI-powered project for the Douyin AI Creator competition, building creative applications with generative AI.</p>
+                            <ul class="bullets">
+                                <li>Third Prize among hundreds of competing teams</li>
+                                <li>Applies AI to creative content generation</li>
+                            </ul>
+                            <p class="tags">Generative AI / Creative AI</p>
                         </div>
                     </article>
                 </div>
             </section>
 
-            <section id="honors">
-                <div class="section-header">
-                    <h2>Awards & Honors</h2>
-                    <div class="line"></div>
+            <!-- 04 Honors -->
+            <section class="sec" id="honors">
+                <div class="sec-head">
+                    <p class="eyebrow">04 — Honors</p>
+                    <h2>Awards &amp; honors</h2>
                 </div>
-                <!-- <div class="honors-overview">
-                    <div class="honors-stat">
-                        <strong>6</strong>
-                        <span>Selected honors across scholarships, national competitions, and mathematics awards.</span>
-                    </div>
-                    <div class="honors-stat">
-                        <strong>2020-2024</strong>
-                        <span>Recognition sustained from high-school competition achievements to undergraduate academic excellence.</span>
-                    </div>
-                    <div class="honors-stat">
-                        <strong>National + Provincial</strong>
-                        <span>Combines highly selective campus scholarships with recognized external competition results.</span>
-                    </div>
-                </div> -->
-                <div class="honors-grid">
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>Huawei Elite Scholarship</h3>
-                            <span class="honor-year">2024</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Scholarship</span>
-                            <span>Selective Honor</span>
-                        </div>
-                        <p class="honor-note">Only three recipients in the college, recognizing top-tier academic performance and overall excellence.</p>
-                    </article>
-
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>China International College Students' Innovation Competition 2024</h3>
-                            <span class="honor-year">2024</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Competition</span>
-                            <span>National Bronze</span>
-                        </div>
-                        <p class="honor-note">Awarded at the national level for innovation-oriented project development and interdisciplinary execution.</p>
-                    </article>
-
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>Zhejiang Provincial Government Scholarship</h3>
-                            <span class="honor-year">2023 / 2024</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Scholarship</span>
-                            <span>Provincial Recognition</span>
-                        </div>
-                        <p class="honor-note">Received in consecutive years, reflecting consistent academic standing and sustained undergraduate performance.</p>
-                    </article>
-
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>MCM/ICM Mathematical Contest in Modeling</h3>
-                            <span class="honor-year">2024</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Competition</span>
-                            <span>Meritorious Winner</span>
-                        </div>
-                        <p class="honor-note">Recognized for strong quantitative modeling, problem decomposition, and technical communication in an international contest setting.</p>
-                    </article>
-
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>Top-tier Foundation Scholarship, Computer Science</h3>
-                            <span class="honor-year">2023</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Scholarship</span>
-                            <span>Computer Science</span>
-                        </div>
-                        <p class="honor-note">Awarded for exceptional foundational performance in core computer science coursework during undergraduate study.</p>
-                    </article>
-
-                    <article class="honor-card">
-                        <div class="honor-card-header">
-                            <h3>National High School Mathematics Competition</h3>
-                            <span class="honor-year">2020</span>
-                        </div>
-                        <div class="honor-meta">
-                            <span>Mathematics</span>
-                            <span>Provincial First Prize</span>
-                        </div>
-                        <p class="honor-note">Earned provincial first prize, highlighting an early and strong mathematical foundation before university-level research training.</p>
-                    </article>
-                </div>
+                <table class="sheet">
+                    <tbody>
+                        <tr>
+                            <td class="yr">2024</td>
+                            <td class="what"><h3 class="title">Huawei Elite Scholarship</h3><p>Only three recipients in the college, recognizing top-tier academic performance and overall excellence.</p></td>
+                            <td class="lvl"><span class="chip">Scholarship</span></td>
+                        </tr>
+                        <tr>
+                            <td class="yr">2024</td>
+                            <td class="what"><h3 class="title">China International College Students’ Innovation Competition</h3><p>National Bronze Award for innovation-oriented project development and interdisciplinary execution.</p></td>
+                            <td class="lvl"><span class="chip">National Bronze</span></td>
+                        </tr>
+                        <tr>
+                            <td class="yr">2024</td>
+                            <td class="what"><h3 class="title">MCM/ICM Mathematical Contest in Modeling</h3><p>Recognized for quantitative modeling, problem decomposition, and technical communication in an international contest.</p></td>
+                            <td class="lvl"><span class="chip">Meritorious Winner</span></td>
+                        </tr>
+                        <tr>
+                            <td class="yr">2023, 2024</td>
+                            <td class="what"><h3 class="title">Zhejiang Provincial Government Scholarship</h3><p>Received in consecutive years, reflecting consistent academic standing.</p></td>
+                            <td class="lvl"><span class="chip">Provincial</span></td>
+                        </tr>
+                        <tr>
+                            <td class="yr">2023</td>
+                            <td class="what"><h3 class="title">Top-tier Foundation Scholarship, Computer Science</h3><p>Awarded for exceptional performance in core computer science coursework.</p></td>
+                            <td class="lvl"><span class="chip">Scholarship</span></td>
+                        </tr>
+                        <tr>
+                            <td class="yr">2020</td>
+                            <td class="what"><h3 class="title">National High School Mathematics Competition</h3><p>Provincial First Prize.</p></td>
+                            <td class="lvl"><span class="chip">Provincial 1st</span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
 
-            <section id="experience">
-                <div class="section-header">
+            <!-- 05 Experience -->
+            <section class="sec" id="experience">
+                <div class="sec-head">
+                    <p class="eyebrow">05 — Experience</p>
                     <h2>Experience</h2>
-                    <div class="line"></div>
                 </div>
-
-                <p class="exp-label">Teaching</p>
-                <div class="experience-list" style="margin-bottom: 1.5rem;">
-                    <div class="experience-item">
-                        <div>
-                            <h4>Teaching Assistant</h4>
-                            <p class="org">Zhejiang University, College of Computer Science</p>
-                            <p class="desc">Python Programming, Computer Systems I, Computer Organization</p>
-                        </div>
-                        <span class="period">2024 - 2025</span>
+                <div>
+                    <div class="group">
+                        <span class="eyebrow">Internship</span>
+                        <article class="item exp">
+                            <span class="period">2025.04 – 2025.09</span>
+                            <div>
+                                <h3 class="title">Unitree Robotics</h3>
+                                <p class="org">Intern · Embodied AI, Vision-Language Navigation (VLN)</p>
+                                <p class="desc">Built simulation environment frameworks for RL training and VLN.</p>
+                            </div>
+                        </article>
                     </div>
-                    <div class="experience-item">
-                        <div>
-                            <h4>Software Team Member</h4>
-                            <p class="org">ZJU X-Lab(浙江大学启真交叉学科创新创业实验室)</p>
-                            <p class="desc">Software development projects</p>
-                        </div>
-                        <span class="period">2023 - 2024</span>
-                    </div>
-                </div>
-
-                <p class="exp-label">Internship</p>
-                <div class="experience-list">
-                    <div class="experience-item">
-                        <div>
-                            <h4>Intern at Unitree Robotics</h4>
-                            <p class="org">Embodied AI · Vision-Language Navigation (VLN)</p>
-                            <p class="desc">Building simulation environment frameworks for RL training and VLN</p>
-                        </div>
-                        <span class="period">2025.04 - 2025.09</span>
+                    <div class="group">
+                        <span class="eyebrow">Teaching &amp; Service</span>
+                        <article class="item exp">
+                            <span class="period">2024 – 2025</span>
+                            <div>
+                                <h3 class="title">Teaching Assistant</h3>
+                                <p class="org">College of Computer Science, Zhejiang University</p>
+                                <p class="desc">Python Programming · Computer Systems I · Computer Organization</p>
+                            </div>
+                        </article>
+                        <article class="item exp">
+                            <span class="period">2023 – 2024</span>
+                            <div>
+                                <h3 class="title">Software Team Member</h3>
+                                <p class="org">ZJU X-Lab <span class="muted">(浙江大学启真交叉学科创新创业实验室)</span></p>
+                                <p class="desc">Software development projects.</p>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
+        </div>
 
-            <section id="contact">
-                <div class="section-header">
-                    <h2>Contact</h2>
-                    <div class="line"></div>
-                </div>
-                <div class="contact-grid">
-                    <a href="mailto:pixe1ran9e@gmail.com" class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                        <span>pixe1ran9e@gmail.com</span>
+        <!-- 06 Contact -->
+        <section class="band" id="contact">
+            <div class="wrap">
+                <p class="eyebrow">06 — Contact</p>
+                <h2>Get in touch<span style="color: var(--tomato)">.</span></h2>
+                <p class="addr">pixe1ran9e@gmail.com</p>
+                <div class="actions">
+                    <a class="btn cta" href="mailto:pixe1ran9e@gmail.com">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        Send an email
                     </a>
-                    <a href="https://github.com/norangehere" target="_blank" class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-                        <span>GitHub: norangehere</span>
-                    </a>
+                    <a class="btn ghost" href="https://github.com/norangehere" target="_blank" rel="noopener">GitHub · norangehere</a>
+                    <a class="btn ghost" href="https://norangehere.github.io/zju-learning/" target="_blank" rel="noopener">Personal notebook</a>
                 </div>
-            </section>
+                <div class="foot">
+                    <span>© 2026 Xiaoran Pan</span>
+                    <span>Zhejiang University · Hangzhou</span>
+                </div>
+            </div>
+        </section>
+    </main>
 
-            <footer>
-                <p>&copy; 2026 Xiaoran Pan. Zhejiang University.</p>
-            </footer>
-        </main>
-    </div>
+    <script>
+    (() => {
+        /* Scroll spy: highlight the section currently in view. */
+        const links = [...document.querySelectorAll('.nav a')];
+        const byId = new Map(links.map(a => [a.hash.slice(1), a]));
+        const setActive = id => links.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            document.querySelectorAll('section[id]').forEach(s => { if (byId.has(s.id) || s.id === 'top') io.observe(s); });
+        }
+
+        /* Signature motion: each letter of the name gets heavier as the cursor approaches. */
+        const name = document.querySelector('[data-kinetic]');
+        const fine = matchMedia('(hover: hover) and (pointer: fine)');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!name || !fine.matches || calm.matches) return;
+
+        const BASE = 360, MAX = 880, RADIUS = 280;
+        const letters = [];
+        name.querySelectorAll('.line').forEach(line => {
+            const dot = line.querySelector('.dot');
+            const text = [...line.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+            line.textContent = '';
+            [...text].forEach(c => {
+                const s = document.createElement('span');
+                s.className = 'ch';
+                s.textContent = c;
+                line.appendChild(s);
+                letters.push({ el: s, w: BASE });
+            });
+            if (dot) line.appendChild(dot);
+        });
+
+        let px = null, py = null, raf = 0;
+        const tick = () => {
+            let moving = false;
+            for (const l of letters) {
+                let target = BASE;
+                if (px !== null) {
+                    const r = l.el.getBoundingClientRect();
+                    const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
+                    target = BASE + (MAX - BASE) * Math.max(0, 1 - d / RADIUS) ** 1.5;
+                }
+                const next = l.w + (target - l.w) * 0.16;
+                if (Math.abs(next - target) > 0.5) moving = true;
+                l.w = Math.abs(next - target) > 0.5 ? next : target;
+                l.el.style.fontVariationSettings = `"opsz" 144, "wght" ${l.w.toFixed(1)}`;
+            }
+            raf = moving ? requestAnimationFrame(tick) : 0;
+        };
+        const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+        addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', () => { px = py = null; kick(); });
+        addEventListener('blur', () => { px = py = null; kick(); });
+    })();
+    </script>
 </body>
 </html>
