@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="18" fill="#1A3B97"/>
-  <text x="46" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="52" fill="#F3F4F3" text-anchor="middle">XR</text>
-  <rect x="78" y="60" width="9" height="9" fill="#FFD302"/>
+  <rect width="100" height="100" rx="22" fill="#1A3B97"/>
+  <g fill="#F3F4F3">
+    <polygon points="20,22 37,22 66,78 49,78"/>
+    <polygon points="57,22 63,22 28,78 22,78"/>
+    <rect x="14" y="21" width="29" height="4"/>
+    <rect x="52" y="21" width="17" height="4"/>
+    <rect x="43" y="75" width="29" height="4"/>
+    <rect x="16" y="75" width="18" height="4"/>
+  </g>
+  <circle cx="81.5" cy="72" r="7.5" fill="#FFD302"/>
 </svg>
