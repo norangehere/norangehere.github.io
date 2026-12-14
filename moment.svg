@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="68" viewBox="0 0 316 68" role="img" aria-label="一瞬 · A moment in time">
+<title>一瞬 · A moment in time</title>
+<g stroke="#1A3B97" stroke-linecap="round" fill="none">
+  <path d="M2 34H91 M225 34H314" stroke-width="2.4"/>
+  <path d="M91 34 C108 34 109 10 129 10 C153 10 166 58 187 58 C218 58 218 10 187 10 C164 10 153 58 129 58 C98 58 98 10 129 10 M187 58 C207 58 208 34 225 34" stroke-width="2.6"/>
+</g>
+<circle cx="158" cy="34" r="7.6" fill="#FFD302" stroke="#1A3B97" stroke-width="1.65"/>
+</svg>

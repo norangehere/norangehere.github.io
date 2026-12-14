@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="216" viewBox="0 0 244 216" role="img" aria-label="轨道 · Research orbits">
+<title>轨道 · Research orbits</title>
+<circle cx="120" cy="110" r="44" fill="#FFD302"/>
+<g transform="translate(10 -6)" fill="none" stroke="#1A3B97" stroke-width="1.53">
+  <ellipse cx="88.58" cy="117.89" rx="86.27" ry="24.85" transform="rotate(-46 88.58 117.89)"/>
+  <ellipse cx="84.99" cy="111.18" rx="88.86" ry="21.11" transform="rotate(-39.6 84.99 111.18)"/>
+  <ellipse cx="84.03" cy="103.95" rx="91.07" ry="17.65" transform="rotate(-33.2 84.03 103.95)"/>
+  <ellipse cx="85.76" cy="96.81" rx="92.74" ry="14.82" transform="rotate(-26.8 85.76 96.81)"/>
+  <ellipse cx="90.05" cy="90.37" rx="93.74" ry="12.88" transform="rotate(-20.4 90.05 90.37)"/>
+  <ellipse cx="96.54" cy="85.16" rx="93.99" ry="12.03" transform="rotate(-14 96.54 85.16)"/>
+  <ellipse cx="104.67" cy="81.62" rx="93.47" ry="12.35" transform="rotate(-7.6 104.67 81.62)"/>
+  <ellipse cx="113.75" cy="80.06" rx="92.22" ry="13.82" transform="rotate(-1.2 113.75 80.06)"/>
+  <ellipse cx="123.03" cy="80.61" rx="90.34" ry="16.28" transform="rotate(5.2 123.03 80.61)"/>
+  <ellipse cx="131.71" cy="83.22" rx="87.97" ry="19.49" transform="rotate(11.6 131.71 83.22)"/>
+  <ellipse cx="139.06" cy="87.67" rx="85.29" ry="23.15" transform="rotate(18 139.06 87.67)"/>
+  <ellipse cx="144.47" cy="93.58" rx="82.52" ry="26.89" transform="rotate(24.4 144.47 93.58)"/>
+  <ellipse cx="147.47" cy="100.46" rx="79.86" ry="30.35" transform="rotate(30.8 147.47 100.46)"/>
+  <ellipse cx="147.81" cy="107.72" rx="77.52" ry="33.18" transform="rotate(37.2 147.81 107.72)"/>
+  <ellipse cx="145.46" cy="114.76" rx="75.68" ry="35.12" transform="rotate(43.6 145.46 114.76)"/>
+</g>
+<path d="M19 21h14m-7-7v14 M206 193h14m-7-7v14" stroke="#1A3B97" stroke-width="1.5" fill="none"/>
+<circle cx="120" cy="110" r="5.5" fill="#1A3B97"/>
+</svg>
